@@ -1,0 +1,61 @@
+"use client";
+import { motion, useReducedMotion } from "framer-motion";
+import { philosophy } from "@/data/profile";
+import { SectionLabel } from "@/components/ui/section-label";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Normal-flow list (no scroll pinning): the page scrolls at its natural pace and
+ * each statement fades in once as it enters the viewport. The "from" line sits
+ * above the resolved "to" line so both are always readable, never overlapping.
+ */
+export function Philosophy() {
+  const reduced = useReducedMotion();
+
+  return (
+    <section id="philosophy" aria-label="Engineering philosophy" className="px-6 py-28 md:px-10 md:py-40">
+      <SectionLabel index="01">Engineering philosophy</SectionLabel>
+      <ol className="mx-auto mt-16 max-w-6xl divide-y divide-line border-y border-line md:mt-24">
+        {philosophy.map((p) => (
+          <li key={p.id} className="grid gap-6 py-14 md:grid-cols-[14rem_1fr] md:gap-12 md:py-20">
+            <motion.p
+              className="t-label text-signal md:pt-3"
+              initial={reduced ? false : { opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+              transition={{ duration: 0.6, ease }}
+            >
+              {p.kicker}
+            </motion.p>
+
+            <div>
+              <motion.h2
+                className="t-title max-w-[20ch]"
+                initial={reduced ? false : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                transition={{ duration: 0.8, ease }}
+              >
+                <span className="mb-3 block text-[0.45em] font-normal leading-tight tracking-normal text-faint line-through decoration-line decoration-1">
+                  {p.from}
+                </span>
+                <span className="block">{p.to}</span>
+              </motion.h2>
+
+              <motion.p
+                className="mt-8 max-w-xl text-base leading-relaxed text-dim md:text-lg"
+                initial={reduced ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={{ duration: 0.8, delay: 0.15, ease }}
+              >
+                {p.body}
+              </motion.p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

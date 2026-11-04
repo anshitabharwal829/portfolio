@@ -1,0 +1,56 @@
+"use client";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { profile } from "@/data/profile";
+import { useReady } from "@/components/providers/ready";
+import { SplitText } from "@/components/ui/split-text";
+import { HeroVisual } from "@/components/three/hero-visual";
+
+export function Hero() {
+  const { ready } = useReady();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // Depth parallax: visual drifts slower than text, both fade on exit.
+  const visualY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  return (
+    <section id="hero" ref={ref} aria-label="Introduction" className="relative flex min-h-svh items-end overflow-hidden px-6 pb-16 pt-28 md:px-10 md:pb-20">
+      <motion.div style={{ y: visualY, opacity: fade }} className="absolute inset-0"><HeroVisual /></motion.div>
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, var(--ink) 15%, transparent 70%)" }} />
+
+      <motion.div style={{ y: textY, opacity: fade }} className="relative w-full">
+        <p className="t-label mb-6 flex items-center gap-3">
+          <span className="size-1.5 rounded-full bg-signal" /> {profile.role}
+        </p>
+        <h1 className="t-display max-w-[16ch] uppercase">
+          {profile.headline.map((line, i) => (
+            <SplitText key={i} as="span" text={line} play={ready} delay={0.1 + i * 0.25} className="block" />
+          ))}
+        </h1>
+        <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.2, duration: 0.8 }}
+            className="max-w-md text-base leading-relaxed text-dim md:text-lg">{profile.summary}</motion.p>
+          <div className="flex flex-col gap-6 md:items-end">
+            <p className="t-label hidden md:block">Press <kbd className="rounded-sm border border-line px-1.5 py-0.5">⌘ K</kbd> or <kbd className="rounded-sm border border-line px-1.5 py-0.5">Ctrl K</kbd> to navigate</p>
+            <ScrollCue show={ready} />
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/** Distinctive scroll indicator: a signal pulse travelling down a hairline. */
+function ScrollCue({ show }: { show: boolean }) {
+  return (
+    <motion.a href="#philosophy" aria-label="Scroll to philosophy" initial={{ opacity: 0 }} animate={{ opacity: show ? 1 : 0 }} transition={{ delay: 1.5 }}
+      className="group flex items-center gap-4 self-start md:self-auto">
+      <span className="t-label transition-colors group-hover:text-fg">Scroll</span>
+      <span className="relative h-14 w-px overflow-hidden bg-line">
+        <span className="absolute inset-0 bg-gradient-to-b from-transparent via-signal to-transparent" style={{ animation: "scan 1.8s var(--ease-io) infinite" }} />
+      </span>
+    </motion.a>
+  );
+}
