@@ -26,7 +26,7 @@ export function HeroVisual() {
     <div ref={box} className="absolute inset-0" aria-hidden>
       {reduced ? (
         <div className="absolute left-1/2 top-1/2 size-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full border border-line"
-          style={{ background: "radial-gradient(circle, rgb(255 179 71 / .14), transparent 65%)" }} />
+          style={{ background: "radial-gradient(circle, rgb(var(--signal-rgb) / .14), transparent 65%)" }} />
       ) : (
         <ParticleField mobile={mobile} paused={!visible} />
       )}

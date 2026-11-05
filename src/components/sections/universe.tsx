@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { domains, techs, type DomainId, type Tech } from "@/data/skills";
-import { projectIndex } from "@/data/projects";
+import { projects as projectIndex } from "@/data/projects";
 import { SectionLabel } from "@/components/ui/section-label";
 import { useMedia } from "@/lib/use-media";
 import { cn } from "@/lib/cn";
@@ -46,8 +47,8 @@ export function Universe() {
   return (
     <section id="universe" aria-label="Technical universe" className="relative px-6 py-28 md:px-10">
       <div className="mx-auto max-w-7xl">
-        <SectionLabel index="02">Technical universe</SectionLabel>
-        <h2 className="t-title mt-8 max-w-[18ch]">An ecosystem, not a list.</h2>
+        <SectionLabel index="04">Skills</SectionLabel>
+        <h2 className="t-title mt-8 max-w-[18ch]">A stack, mapped.</h2>
         <p className="mt-6 max-w-xl text-dim">
           Select any technology to see what it&apos;s for, how it connects to the rest of the stack, and where it shows up.
         </p>
@@ -94,15 +95,15 @@ function Graph({ active, setActive, filter }: { active: string | null; setActive
     <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Technology graph" className="w-full overflow-visible rounded-sm border border-line bg-ink-2/40">
       {domains.map((d) => {
         const h = hubs.get(d.id)!;
-        return <text key={d.id} x={h.x} y={h.y + 4} textAnchor="middle" className="fill-faint" style={{ font: "500 13px var(--font-mono)", letterSpacing: "0.14em", textTransform: "uppercase" }}>{d.label}</text>;
+        return <text key={d.id} x={h.x} y={h.y + 4} textAnchor="middle" style={{ fill: "var(--hub-label)", font: "500 13px var(--font-mono)", letterSpacing: "0.14em", textTransform: "uppercase" }}>{d.label}</text>;
       })}
       {edges.map(([a, b]) => {
         const pa = pos.get(a)!, pb = pos.get(b)!;
         const hot = active != null && (a === active || b === active);
         return <motion.line key={a + b} x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y}
-          stroke={hot ? "var(--data)" : "rgb(255 255 255 / .08)"} strokeWidth={hot ? 1.5 : 1}
+          stroke={hot ? "var(--data)" : "var(--edge)"} strokeWidth={hot ? 1.5 : 1}
           initial={reduced ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }}
-          style={{ opacity: active && !hot ? 0.25 : 1 }} />;
+          style={{ opacity: active && !hot ? "var(--edge-dim)" : 1 }} />;
       })}
       {techs.map((t) => {
         const p = pos.get(t.id)!;
@@ -112,10 +113,10 @@ function Graph({ active, setActive, filter }: { active: string | null; setActive
           <g key={t.id} role="button" tabIndex={0} aria-pressed={isActive} aria-label={`${t.name}, ${t.purpose}`} data-cursor="node"
             onClick={() => setActive(isActive ? null : t.id)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(isActive ? null : t.id); } }}
-            style={{ opacity: dim(t) ? 0.22 : 1, transition: "opacity .3s", outline: "none" }} className="group focus-visible:[&>circle:first-child]:stroke-signal">
+            style={{ opacity: dim(t) ? "var(--node-dim)" : 1, transition: "opacity .3s" }} className="group focus-visible:[&>circle:first-child]:stroke-signal">
             <circle cx={p.x} cy={p.y} r={22} fill="transparent" stroke="transparent" strokeWidth={2} />
-            <circle cx={p.x} cy={p.y} r={isActive ? 8 : 5.5} fill={c} />
-            {isActive && <circle cx={p.x} cy={p.y} r={16} fill="none" stroke={c} strokeOpacity={0.5} />}
+            <circle cx={p.x} cy={p.y} r={isActive ? 8 : 5.5} style={{ fill: c }} />
+            {isActive && <circle cx={p.x} cy={p.y} r={16} fill="none" strokeOpacity={0.5} style={{ stroke: c }} />}
             <text x={p.x} y={p.y - 14} textAnchor="middle" className={isActive ? "fill-fg" : "fill-dim"} style={{ font: "500 16px var(--font-display)" }}>{t.name}</text>
           </g>
         );
@@ -160,7 +161,21 @@ function Detail({ tech, onPick }: { tech: Tech | null; onPick: (id: string) => v
                 <button key={r} onClick={() => onPick(r)} className="rounded-sm border border-line px-2.5 py-1 text-dim transition-colors hover:border-data hover:text-fg">{byId.get(r)!.name}</button>
               ))}</dd></div>
             <div><dt className="t-label mb-2">Projects</dt>
-              <dd className="text-dim">{tech.projects.length ? tech.projects.map((id) => projectIndex.find((p) => p.id === id)?.name).filter(Boolean).join(", ") : "No linked project yet"}</dd></div>
+              <dd>
+                {tech.projects.length ? (
+                  <>
+                    <ul className="space-y-1">
+                      {tech.projects.slice(0, 4).map((id) => {
+                        const p = projectIndex.find((x) => x.id === id);
+                        return p && <li key={id}><Link href={`/projects/${id}`} className="inline-flex min-h-8 items-center text-dim underline decoration-line underline-offset-4 transition-colors hover:text-signal">{p.name}</Link></li>;
+                      })}
+                    </ul>
+                    <Link href={`/projects?tech=${tech.id}`} className="t-label mt-3 inline-flex min-h-8 items-center text-signal">
+                      {tech.projects.length > 4 ? `All ${tech.projects.length} projects using ${tech.name}` : `Filter projects by ${tech.name}`} →
+                    </Link>
+                  </>
+                ) : <span className="text-dim">No linked project yet</span>}
+              </dd></div>
           </dl>
         </motion.div>
       )}

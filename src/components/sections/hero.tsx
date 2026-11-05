@@ -21,8 +21,14 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, var(--ink) 15%, transparent 70%)" }} />
 
       <motion.div style={{ y: textY, opacity: fade }} className="relative w-full">
-        <p className="t-label mb-6 flex items-center gap-3">
+        <p className="t-label mb-6 flex flex-wrap items-center gap-x-3 gap-y-3">
           <span className="size-1.5 rounded-full bg-signal" /> {profile.role}
+          {profile.availability.open && (
+            <a href="#contact" className="ml-1 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-fg transition-colors hover:border-dim">
+              <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-data opacity-75" /><span className="relative inline-flex size-1.5 rounded-full bg-data" /></span>
+              {profile.availability.label}
+            </a>
+          )}
         </p>
         <h1 className="t-display max-w-[16ch] uppercase">
           {profile.headline.map((line, i) => (
@@ -45,7 +51,7 @@ export function Hero() {
 /** Distinctive scroll indicator: a signal pulse travelling down a hairline. */
 function ScrollCue({ show }: { show: boolean }) {
   return (
-    <motion.a href="#philosophy" aria-label="Scroll to philosophy" initial={{ opacity: 0 }} animate={{ opacity: show ? 1 : 0 }} transition={{ delay: 1.5 }}
+    <motion.a href="#philosophy" aria-label="Scroll to about" initial={{ opacity: 0 }} animate={{ opacity: show ? 1 : 0 }} transition={{ delay: 1.5 }}
       className="group flex items-center gap-4 self-start md:self-auto">
       <span className="t-label transition-colors group-hover:text-fg">Scroll</span>
       <span className="relative h-14 w-px overflow-hidden bg-line">

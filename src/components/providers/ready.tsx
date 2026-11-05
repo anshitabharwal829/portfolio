@@ -5,7 +5,8 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 const Ctx = createContext({ ready: false, setReady: (() => {}) as (v: boolean) => void });
 export const useReady = () => useContext(Ctx);
 
-export function ReadyProvider({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(false);
+/** `initial` is true when no intro plays (e.g. landing directly on a sub-page). */
+export function ReadyProvider({ children, initial = false }: { children: ReactNode; initial?: boolean }) {
+  const [ready, setReady] = useState(initial);
   return <Ctx.Provider value={{ ready, setReady }}>{children}</Ctx.Provider>;
 }

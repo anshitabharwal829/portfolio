@@ -1,14 +1,17 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { sections } from "@/data/nav";
+import { useRouter } from "next/navigation";
+import { pages, sections } from "@/data/nav";
 import { profile } from "@/data/profile";
-import { useScrollTo } from "@/components/providers/smooth-scroll";
+import { cycleTheme } from "@/lib/use-theme";
+import { useGoSection } from "@/lib/use-goto";
 
 interface Cmd { id: string; label: string; hint: string; run: () => void }
 
 export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
-  const scrollTo = useScrollTo();
+  const goSection = useGoSection();
+  const router = useRouter();
   const [q, setQ] = useState("");
   const [i, setI] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -16,11 +19,13 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
   const [toast, setToast] = useState("");
 
   const cmds = useMemo<Cmd[]>(() => [
-    ...sections.map((s) => ({ id: s.id, label: `Go to ${s.label}`, hint: s.key.toUpperCase(), run: () => scrollTo(`#${s.id}`) })),
+    ...sections.map((s) => ({ id: s.id, label: `Go to ${s.label}`, hint: s.key.toUpperCase(), run: () => goSection(s.id) })),
+    ...pages.map((p) => ({ id: `page-${p.href}`, label: `Open ${p.label}`, hint: p.hint, run: () => router.push(p.href) })),
+    { id: "theme", label: "Cycle theme: system / light / dark", hint: "T", run: cycleTheme },
     { id: "gh", label: "Open GitHub", hint: "↗", run: () => window.open(profile.links.github, "_blank", "noopener") },
     { id: "li", label: "Open LinkedIn", hint: "↗", run: () => window.open(profile.links.linkedin, "_blank", "noopener") },
     { id: "mail", label: "Copy email address", hint: "⧉", run: () => { navigator.clipboard?.writeText(profile.email); setToast("Email copied"); setTimeout(() => setToast(""), 1800); } },
-  ], [scrollTo]);
+  ], [goSection, router]);
 
   const list = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
 
@@ -31,12 +36,13 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen(!open); return; }
       if (open || typing || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "/") { e.preventDefault(); setOpen(true); return; }
+      if (e.key.toLowerCase() === "t") { cycleTheme(); return; }
       const s = sections.find((s) => s.key === e.key.toLowerCase());
-      if (s) scrollTo(`#${s.id}`);
+      if (s) goSection(s.id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen, scrollTo]);
+  }, [open, setOpen, goSection]);
 
   useEffect(() => {
     if (open) { opener.current = document.activeElement as HTMLElement; setTimeout(() => input.current?.focus(), 30); }

@@ -7,12 +7,37 @@
   --ink-3: #1a1a1d;
   --line: rgb(255 255 255 / 0.09);
   --fg: #ededea;
-  --fg-dim: #9a9a96;
-  --fg-faint: #5c5c59;
+  --fg-dim: #b0b0ab;
+  --fg-faint: #85857f;
   --signal: #ffb347; /* amber: emphasis, interaction */
+  --signal-rgb: 255 179 71;
   --data: #6fd3e8;   /* ice: connections, data */
+  --edge: rgb(255 255 255 / 0.08);
+  --d-ai: #ffb347; --d-backend: #6fd3e8; --d-frontend: #c9b6ff;
+  --d-data: #8fe3a4; --d-cloud: #ff8f8f; --d-core: #f2e66b;
+  --node-dim: 0.22; --edge-dim: 0.25; --hub-label: var(--fg-faint);
+  --scheme: dark;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* "Lavender Haze": a lilac-mist paper with deep indigo ink and a vermilion signal. */
+:root[data-theme="light"] {
+  --ink: #e9e4f7;
+  --ink-2: #f3f0fc;
+  --ink-3: #dad2f0;
+  --line: rgb(29 22 64 / 0.14);
+  --fg: #1d1640;
+  --fg-dim: #433b6e;
+  --fg-faint: #5f5690;
+  --signal: #c42b12;
+  --signal-rgb: 196 43 18;
+  --data: #086472;
+  --edge: rgb(29 22 64 / 0.3);
+  --node-dim: 0.55; --edge-dim: 0.35; --hub-label: var(--fg-dim);
+  --d-ai: #c42b12; --d-backend: #086472; --d-frontend: #6b3fd6;
+  --d-data: #1a6e3f; --d-cloud: #b81f55; --d-core: #8f5500;
+  --scheme: light;
 }
 
 @theme inline {
@@ -29,7 +54,7 @@
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-html { background: var(--ink); color-scheme: dark; }
+html { background: var(--ink); color-scheme: var(--scheme); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -54,8 +79,18 @@ body::after {
 .t-title   { font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.035em; font-weight: 600; }
 .t-label   { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); }
 
+/* Nav: difference-blend on dark; frosted lavender bar on light (blend would wash out dark text). */
+.nav-bar { mix-blend-mode: difference; }
+:root[data-theme="light"] .nav-bar { mix-blend-mode: normal; }
+:root[data-theme="light"] .nav-bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--ink) 78%, transparent); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
 /* Focus */
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+svg [role="button"]:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
 
 /* Custom cursor only for fine pointers */
 @media (hover: hover) and (pointer: fine) {
@@ -67,4 +102,12 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Print: only the resume sheet should reach the page. */
+@media print {
+  .no-print, .nav-bar, .site-footer, .cursor-ring { display: none !important; }
+  html, body { background: #fff !important; }
+  body::after { display: none !important; }
+  @page { margin: 14mm; }
 }

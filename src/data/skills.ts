@@ -1,4 +1,4 @@
-export type DomainId = "ai" | "backend" | "frontend" | "data" | "cloud";
+export type DomainId = "ai" | "backend" | "frontend" | "data" | "cloud" | "core";
 
 export interface Domain {
   id: DomainId;
@@ -17,43 +17,37 @@ export interface Tech {
 }
 
 export const domains: Domain[] = [
-  { id: "ai", label: "AI & ML", color: "#ffb347" },
-  { id: "backend", label: "Backend", color: "#6fd3e8" },
-  { id: "frontend", label: "Frontend", color: "#c9b6ff" },
-  { id: "data", label: "Data", color: "#8fe3a4" },
-  { id: "cloud", label: "Cloud & DevOps", color: "#ff8f8f" },
+  { id: "ai", label: "AI / ML & Data", color: "var(--d-ai)" },
+  { id: "backend", label: "Backend", color: "var(--d-backend)" },
+  { id: "frontend", label: "Frontend", color: "var(--d-frontend)" },
+  { id: "data", label: "Databases", color: "var(--d-data)" },
+  { id: "cloud", label: "Tools & DevOps", color: "var(--d-cloud)" },
+  { id: "core", label: "Core CS", color: "var(--d-core)" },
 ];
 
-// TODO(anshita): `usage` lines are generic; replace with how you actually used each tool.
 export const techs: Tech[] = [
-  { id: "llm", name: "LLM integrations", domain: "ai", purpose: "Adding language-model reasoning to applications.", usage: "Wrapping model calls behind typed service boundaries with validation.", related: ["rag", "agents", "langchain", "node"], projects: ["asklake", "chatbots"] },
-  { id: "rag", name: "RAG", domain: "ai", purpose: "Grounding model answers in your own documents.", usage: "Ingest → chunk → embed → retrieve → generate.", related: ["llm", "vector", "langchain", "postgres"], projects: ["asklake"] },
-  { id: "agents", name: "AI agents", domain: "ai", purpose: "Models that plan and call tools toward a goal.", usage: "Tool-calling loops with guardrails.", related: ["langgraph", "mcp", "llm"], projects: ["sentinelops"] },
-  { id: "langchain", name: "LangChain", domain: "ai", purpose: "Composable building blocks for LLM apps.", usage: "Chains, retrievers and loaders.", related: ["llm", "rag", "langgraph"], projects: [] },
-  { id: "langgraph", name: "LangGraph", domain: "ai", purpose: "Stateful graphs for multi-step agent workflows.", usage: "Explicit agent state machines.", related: ["agents", "langchain"], projects: [] },
-  { id: "vector", name: "Vector DBs", domain: "ai", purpose: "Similarity search over embeddings.", usage: "Storing and querying document embeddings.", related: ["rag", "postgres"], projects: ["asklake"] },
-  { id: "mcp", name: "MCP", domain: "ai", purpose: "A standard way to expose tools and data to models.", usage: "Connecting models to tools through a common protocol.", related: ["agents", "node"], projects: [] },
-  { id: "speech", name: "STT / TTS", domain: "ai", purpose: "Voice in, voice out.", usage: "Speech pipelines around LLM conversations.", related: ["llm", "python"], projects: ["chatbots"] },
+  { id: "ml", name: "Python ML", domain: "ai", purpose: "Training models that learn from data.", usage: "Eight applied projects: crop, disease, AQI, healthcare and salary prediction.", related: ["python", "predictive", "analysis", "cnn"], projects: ["crop", "plant", "aqi", "health", "salary"] },
+  { id: "cnn", name: "CNN", domain: "ai", purpose: "Neural networks for image data.", usage: "Image classification for waste sorting.", related: ["ml", "python"], projects: ["waste"] },
+  { id: "predictive", name: "Predictive modelling", domain: "ai", purpose: "Forecasting outcomes from historical data.", usage: "Regression and prediction models for AQI, diabetes outcomes and salaries.", related: ["ml", "analysis"], projects: ["aqi", "health", "salary"] },
+  { id: "analysis", name: "Data analysis", domain: "ai", purpose: "Finding patterns in raw data.", usage: "Purchasing patterns and trends in shopping data.", related: ["ml", "predictive", "python"], projects: ["shopping"] },
 
-  { id: "node", name: "Node.js", domain: "backend", purpose: "JavaScript runtime for servers.", usage: "APIs and services.", related: ["express", "nestjs", "ts", "rest"], projects: [] },
-  { id: "express", name: "Express", domain: "backend", purpose: "Minimal HTTP framework.", usage: "Lean REST services.", related: ["node", "rest"], projects: [] },
-  { id: "nestjs", name: "NestJS", domain: "backend", purpose: "Structured, modular server framework.", usage: "Modular services with dependency injection and guards.", related: ["node", "ts", "auth", "prisma"], projects: ["auth"] },
-  { id: "python", name: "Python", domain: "backend", purpose: "The language of the AI ecosystem.", usage: "AI pipelines and services.", related: ["django", "langchain"], projects: [] },
-  { id: "django", name: "Django", domain: "backend", purpose: "Batteries-included web framework.", usage: "Data-heavy backends.", related: ["python", "postgres", "rest"], projects: [] },
-  { id: "rest", name: "REST APIs", domain: "backend", purpose: "Resource-oriented HTTP interfaces.", usage: "Explicit contracts and versioning.", related: ["node", "express", "django", "auth"], projects: [] },
-  { id: "auth", name: "Auth architecture", domain: "backend", purpose: "Identity, sessions and authorization.", usage: "Hashing, token lifecycles, role-based access.", related: ["nestjs", "redis", "rest"], projects: ["auth"] },
+  { id: "python", name: "Python", domain: "backend", purpose: "The language of the AI ecosystem.", usage: "ML projects, data analysis and Django services.", related: ["django", "ml", "analysis"], projects: ["crop", "plant", "waste", "aqi", "health", "salary", "shopping"] },
+  { id: "django", name: "Django", domain: "backend", purpose: "Batteries-included web framework.", usage: "Fixed templates and a server-rendering bug in a production LMS.", related: ["python", "rdbms"], projects: ["lms"] },
+  { id: "java", name: "Java", domain: "backend", purpose: "Typed, object-oriented language.", usage: "Data structures and algorithms practice.", related: ["dsa", "oop"], projects: [] },
 
-  { id: "react", name: "React", domain: "frontend", purpose: "Component-based UI.", usage: "Interfaces and state.", related: ["next", "ts", "tailwind"], projects: [] },
-  { id: "next", name: "Next.js", domain: "frontend", purpose: "Full-stack React framework.", usage: "Routing, rendering, SEO.", related: ["react", "ts", "tailwind"], projects: [] },
-  { id: "ts", name: "TypeScript", domain: "frontend", purpose: "Static types for JavaScript.", usage: "Typed boundaries end to end.", related: ["react", "next", "node", "nestjs"], projects: [] },
-  { id: "tailwind", name: "Tailwind CSS", domain: "frontend", purpose: "Utility-first styling.", usage: "Design-token driven UI.", related: ["react", "next"], projects: [] },
+  { id: "react", name: "React", domain: "frontend", purpose: "Component-based UI.", usage: "Agent dashboard and the @xyflow/react workflow builder.", related: ["next", "ts", "tailwind", "js"], projects: ["support", "workflow"] },
+  { id: "next", name: "Next.js", domain: "frontend", purpose: "Full-stack React framework.", usage: "The live-chat agent workspace.", related: ["react", "ts", "tailwind"], projects: ["support"] },
+  { id: "ts", name: "TypeScript", domain: "frontend", purpose: "Static types for JavaScript.", usage: "Resolved strict-typing errors that were breaking Docker builds.", related: ["react", "next", "js"], projects: ["support", "workflow"] },
+  { id: "js", name: "JavaScript", domain: "frontend", purpose: "The language of the browser.", usage: "Interactive interfaces; debugged server-injected values.", related: ["ts", "react", "html"], projects: ["lms"] },
+  { id: "html", name: "HTML & CSS", domain: "frontend", purpose: "Structure and styling of the web.", usage: "Responsive Netflix interface clone.", related: ["js", "tailwind"], projects: ["netflix"] },
+  { id: "tailwind", name: "Tailwind CSS", domain: "frontend", purpose: "Utility-first styling.", usage: "CSS-variable, theme-aware light and dark modes.", related: ["react", "next", "html"], projects: ["workflow"] },
 
-  { id: "postgres", name: "PostgreSQL", domain: "data", purpose: "Relational database.", usage: "Source of truth.", related: ["prisma", "django", "vector"], projects: [] },
-  { id: "prisma", name: "Prisma", domain: "data", purpose: "Typed ORM and migrations.", usage: "Schema-first data access.", related: ["postgres", "nestjs", "ts"], projects: [] },
-  { id: "redis", name: "Redis", domain: "data", purpose: "In-memory store.", usage: "Caching and session/token state.", related: ["auth", "node"], projects: [] },
+  { id: "dbms", name: "DBMS", domain: "data", purpose: "How data is stored, queried and kept consistent.", usage: "Core coursework and project data modelling.", related: ["rdbms"], projects: [] },
+  { id: "rdbms", name: "RDBMS", domain: "data", purpose: "Relational tables, keys and joins.", usage: "Relational data behind Django applications.", related: ["dbms", "django"], projects: [] },
 
-  { id: "docker", name: "Docker", domain: "cloud", purpose: "Reproducible containers.", usage: "Same artifact from laptop to prod.", related: ["aws", "linux"], projects: [] },
-  { id: "aws", name: "AWS", domain: "cloud", purpose: "Cloud infrastructure.", usage: "Hosting and managed services.", related: ["docker", "linux"], projects: [] },
-  { id: "linux", name: "Linux", domain: "cloud", purpose: "Where servers live.", usage: "Daily driver and deployment target.", related: ["docker", "aws", "git"], projects: [] },
-  { id: "git", name: "Git", domain: "cloud", purpose: "Version control.", usage: "Branching and review workflow.", related: ["linux"], projects: [] },
+  { id: "git", name: "Git & GitHub", domain: "cloud", purpose: "Version control and collaboration.", usage: "Daily branching and review workflow.", related: ["docker"], projects: [] },
+  { id: "docker", name: "Docker", domain: "cloud", purpose: "Reproducible containers.", usage: "Kept the workflow builder's Docker builds green.", related: ["git", "ts"], projects: ["workflow"] },
+
+  { id: "dsa", name: "DSA", domain: "core", purpose: "Data structures and algorithms.", usage: "Practised in Java (Apna College course).", related: ["java", "oop"], projects: [] },
+  { id: "oop", name: "OOP", domain: "core", purpose: "Modelling software as interacting objects.", usage: "Foundation across Java and Python.", related: ["java", "dsa"], projects: [] },
 ];

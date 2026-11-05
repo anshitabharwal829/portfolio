@@ -43,11 +43,11 @@ export function Cursor() {
   const size = { idle: 28, link: 64, node: 44, text: 4 }[mode];
   return (
     <>
-      <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] size-1.5 rounded-full bg-signal"
+      <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] print:hidden size-1.5 rounded-full bg-signal"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }} />
-      <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] rounded-full border border-signal/70"
+      <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] print:hidden rounded-full border border-signal/70"
         style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
-        animate={{ width: size, height: size, backgroundColor: mode === "link" ? "rgb(255 179 71 / 0.12)" : "rgb(255 179 71 / 0)", borderRadius: mode === "text" ? 2 : 999 }}
+        animate={{ width: size, height: size, backgroundColor: mode === "link" ? "rgb(var(--signal-rgb) / 0.12)" : "rgb(var(--signal-rgb) / 0)", borderRadius: mode === "text" ? 2 : 999 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }} />
     </>
   );

@@ -2,6 +2,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { useTheme } from "@/lib/use-theme";
 
 /**
  * A lattice of points arranged on a few concentric shells: reads as a
@@ -54,12 +55,14 @@ function Lattice({ count, interactive }: { count: number; interactive: boolean }
     attr.needsUpdate = true;
   });
 
+  const light = useTheme() === "light";
   return (
     <points ref={ref}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.028} sizeAttenuation color="#ffb347" transparent opacity={0.85} depthWrite={false} blending={THREE.AdditiveBlending} />
+      {/* Additive glow vanishes on a light background, so light theme uses solid indigo/vermilion points. */}
+      <pointsMaterial key={light ? "l" : "d"} size={light ? 0.036 : 0.028} sizeAttenuation color={light ? "#3b2a9e" : "#ffb347"} transparent opacity={light ? 0.7 : 0.85} depthWrite={false} blending={light ? THREE.NormalBlending : THREE.AdditiveBlending} />
     </points>
   );
 }

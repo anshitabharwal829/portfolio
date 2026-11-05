@@ -1,4 +1,5 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Download, MessageSquare } from "lucide-react";
 import { profile } from "@/data/profile";
 import { Magnetic } from "@/components/ui/magnetic";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -14,7 +15,7 @@ export function Contact() {
   return (
     <section id="contact" aria-label="Contact" className="relative flex min-h-svh flex-col justify-center px-6 py-28 md:px-10">
       <div className="mx-auto w-full max-w-7xl">
-        <SectionLabel index="03">Contact</SectionLabel>
+        <SectionLabel index="06">Contact</SectionLabel>
         <h2 className="t-display mt-10 max-w-[14ch] uppercase">Have something interesting to build?</h2>
         <div className="mt-14 flex flex-wrap items-center gap-4">
           <Magnetic>
@@ -23,12 +24,19 @@ export function Contact() {
             </a>
           </Magnetic>
           <Magnetic>
+            <Link href="/ask" className="inline-flex items-center gap-3 rounded-full border border-line px-8 py-4 transition-colors hover:border-dim">
+              Ask the assistant <MessageSquare size={16} aria-hidden />
+            </Link>
+          </Magnetic>
+          <Magnetic>
             <a href={profile.links.resume} download className="inline-flex items-center gap-3 rounded-full border border-line px-8 py-4 transition-colors hover:border-dim">
               Resume <Download size={16} aria-hidden />
             </a>
           </Magnetic>
         </div>
-        <ul className="mt-16 divide-y divide-line border-y border-line">
+        {profile.availability.open && <p className="t-label mt-10 flex items-center gap-2"><span className="size-1.5 rounded-full bg-data" />{profile.availability.label}</p>}
+        <p className="t-label mt-4">{profile.location} · {profile.phone}</p>
+        <ul className="mt-10 divide-y divide-line border-y border-line">
           {links.map((l) => (
             <li key={l.label}>
               <a href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

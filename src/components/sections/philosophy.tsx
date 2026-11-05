@@ -1,6 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { philosophy } from "@/data/profile";
+import { philosophy, profile } from "@/data/profile";
 import { SectionLabel } from "@/components/ui/section-label";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -15,7 +15,18 @@ export function Philosophy() {
 
   return (
     <section id="philosophy" aria-label="Engineering philosophy" className="px-6 py-28 md:px-10 md:py-40">
-      <SectionLabel index="01">Engineering philosophy</SectionLabel>
+      <div className="mx-auto max-w-6xl">
+        <SectionLabel index="01">About</SectionLabel>
+        <p className="mt-10 max-w-3xl text-xl leading-relaxed tracking-tight md:text-3xl">{profile.about}</p>
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
+          {profile.stats.map((s) => (
+            <div key={s.label} className="bg-ink p-6">
+              <dd className="t-title text-signal">{s.value}</dd>
+              <dt className="t-label mt-2">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
       <ol className="mx-auto mt-16 max-w-6xl divide-y divide-line border-y border-line md:mt-24">
         {philosophy.map((p) => (
           <li key={p.id} className="grid gap-6 py-14 md:grid-cols-[14rem_1fr] md:gap-12 md:py-20">
