@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pages, } from "@/data/nav";
+import { pages } from "@/data/nav";
 import { profile } from "@/data/profile";
 
 export function SiteFooter() {

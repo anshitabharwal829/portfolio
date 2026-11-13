@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 };
 export const revalidate = 3600;
 
+/** Consecutive days with at least one commit, ending today (or yesterday, so a quiet morning doesn't zero it). */
+function currentStreak(weeks: { date: string; count: number }[][]) {
+  const days = weeks.flat();
+  let i = days.length - 1;
+  if (i >= 0 && days[i].count === 0) i--;
+  let n = 0;
+  while (i >= 0 && days[i].count > 0) { n++; i--; }
+  return n;
+}
+
 const fmt = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default async function ActivityPage() {
@@ -35,7 +45,7 @@ export default async function ActivityPage() {
           <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
             {[
               { k: "Public repos", v: info?.public_repos ?? repos.length },
-              { k: "Followers", v: info?.followers ?? "—" },
+              { k: "Current streak", v: heat ? `${currentStreak(heat.weeks)} ${currentStreak(heat.weeks) === 1 ? "day" : "days"}` : "—" },
               { k: "Commits (52 wks)", v: heat?.total ?? "—" },
               { k: "Last push", v: fmt.format(new Date(repos[0].pushed_at)) },
             ].map((s) => (

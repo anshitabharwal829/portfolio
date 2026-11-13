@@ -1,15 +1,19 @@
 import { Award, GraduationCap } from "lucide-react";
-import { achievements, certifications, education } from "@/data/profile";
+import { achievements, education } from "@/data/profile";
 import { SectionLabel } from "@/components/ui/section-label";
+import { Journey } from "@/components/sections/journey";
+import { CertWall } from "@/components/sections/cert-wall";
 
 export function Credentials() {
   return (
-    <section id="credentials" aria-label="Education and credentials" className="px-6 py-28 md:px-10 md:py-40">
+    <section id="credentials" aria-label="Education and credentials" className="px-6 pb-28 pt-8 md:px-10">
       <div className="mx-auto max-w-7xl">
-        <SectionLabel index="05">Credentials</SectionLabel>
+        <SectionLabel index="01b">Credentials</SectionLabel>
         <h2 className="t-title mt-8 max-w-[18ch]">Education, certifications, wins.</h2>
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-3 lg:gap-12">
+        <Journey />
+
+        <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1.4fr_1fr] lg:gap-12">
           <div>
             <h3 className="t-label mb-6 flex items-center gap-2"><GraduationCap size={14} aria-hidden /> Education</h3>
             <ol className="space-y-8 border-l border-line pl-6">
@@ -25,9 +29,7 @@ export function Credentials() {
 
           <div>
             <h3 className="t-label mb-6">Certifications</h3>
-            <ul className="divide-y divide-line border-y border-line">
-              {certifications.map((c) => <li key={c} className="py-3 text-sm text-dim">{c}</li>)}
-            </ul>
+            <CertWall />
           </div>
 
           <div>

@@ -100,9 +100,27 @@ export const education = [
   { name: "Class X", org: "New St. Soldier Sen. Sec. Public School, Jalandhar", period: "2019 — 2020", note: "A+" },
 ] as const;
 
-export const certifications = [
-  "Cloud Computing (NPTEL)", "AWS course", "Elements of AI", "ISRO course", "Java with DSA (Apna College)",
-  "Web Development (Apna College)", "Python (Hopping Minds)", "Cisco Packet Tracer Networking Academy", "Big Data Analytics",
+/** Certifications with issuer and track (used by the badge wall). `label` is the canonical text used everywhere else. */
+export const certificationDetails = [
+  { label: "Cloud Computing (NPTEL)", issuer: "NPTEL", track: "Cloud" },
+  { label: "AWS course", issuer: "AWS", track: "Cloud" },
+  { label: "Elements of AI", issuer: "Elements of AI", track: "AI & Data" },
+  { label: "ISRO course", issuer: "ISRO", track: "Science" },
+  { label: "Java with DSA (Apna College)", issuer: "Apna College", track: "Programming" },
+  { label: "Web Development (Apna College)", issuer: "Apna College", track: "Programming" },
+  { label: "Python (Hopping Minds)", issuer: "Hopping Minds", track: "AI & Data" },
+  { label: "Cisco Packet Tracer Networking Academy", issuer: "Cisco", track: "Networking" },
+  { label: "Big Data Analytics", issuer: "", track: "AI & Data" },
+] as const;
+export const certifications = certificationDetails.map((c) => c.label);
+
+/** Milestones, all taken from the education and experience records above. */
+export const journey = [
+  { year: "2019", title: "Class X", note: "A+" },
+  { year: "2021", title: "Class XII", note: "92.2%" },
+  { year: "2022", title: "B.Tech begins", note: "Computer Science & Engineering" },
+  { year: "2025", title: "First role", note: "Signity Software Solutions" },
+  { year: "2026", title: "B.Tech completes", note: "Lyallpur Khalsa College" },
 ] as const;
 
 export const achievements = [

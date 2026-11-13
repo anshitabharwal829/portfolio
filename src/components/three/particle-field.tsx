@@ -69,7 +69,7 @@ function Lattice({ count, interactive }: { count: number; interactive: boolean }
 
 export default function ParticleField({ mobile, paused }: { mobile: boolean; paused: boolean }) {
   return (
-    <Canvas dpr={mobile ? 1 : [1, 1.75]} camera={{ position: [0, 0, 5.2], fov: 50 }}
+    <Canvas dpr={mobile ? 1 : [1, 1.5]} camera={{ position: [0, 0, 5.2], fov: 50 }}
       frameloop={paused ? "never" : "always"} gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
       aria-hidden>
       <Lattice count={mobile ? 450 : 1800} interactive={!mobile} />

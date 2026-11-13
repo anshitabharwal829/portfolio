@@ -2,15 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { pages, sections } from "@/data/nav";
+import { pages } from "@/data/nav";
 import { profile } from "@/data/profile";
 import { cycleTheme } from "@/lib/use-theme";
-import { useGoSection } from "@/lib/use-goto";
 
 interface Cmd { id: string; label: string; hint: string; run: () => void }
 
 export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
-  const goSection = useGoSection();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [i, setI] = useState(0);
@@ -19,17 +17,17 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
   const [toast, setToast] = useState("");
 
   const cmds = useMemo<Cmd[]>(() => [
-    ...sections.map((s) => ({ id: s.id, label: `Go to ${s.label}`, hint: s.key.toUpperCase(), run: () => goSection(s.id) })),
-    ...pages.map((p) => ({ id: `page-${p.href}`, label: `Open ${p.label}`, hint: p.hint, run: () => router.push(p.href) })),
+    { id: "home", label: "Go to Home", hint: "H", run: () => router.push("/") },
+    ...pages.map((p) => ({ id: `page-${p.href}`, label: `Open ${p.label}`, hint: p.key.toUpperCase(), run: () => router.push(p.href) })),
     { id: "theme", label: "Cycle theme: system / light / dark", hint: "T", run: cycleTheme },
     { id: "gh", label: "Open GitHub", hint: "↗", run: () => window.open(profile.links.github, "_blank", "noopener") },
     { id: "li", label: "Open LinkedIn", hint: "↗", run: () => window.open(profile.links.linkedin, "_blank", "noopener") },
     { id: "mail", label: "Copy email address", hint: "⧉", run: () => { navigator.clipboard?.writeText(profile.email); setToast("Email copied"); setTimeout(() => setToast(""), 1800); } },
-  ], [goSection, router]);
+  ], [router]);
 
   const list = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
 
-  // Global shortcuts: ⌘/Ctrl+K toggles; bare letters jump to sections when not typing.
+  // Global shortcuts: ⌘/Ctrl+K toggles; bare letters open pages when not typing.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = /input|textarea|select/i.test((e.target as HTMLElement)?.tagName) || (e.target as HTMLElement)?.isContentEditable;
@@ -37,12 +35,13 @@ export function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (v: 
       if (open || typing || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "/") { e.preventDefault(); setOpen(true); return; }
       if (e.key.toLowerCase() === "t") { cycleTheme(); return; }
-      const s = sections.find((s) => s.key === e.key.toLowerCase());
-      if (s) goSection(s.id);
+      const k = e.key.toLowerCase();
+      if (k === "h") router.push("/");
+      else { const p = pages.find((p) => p.key === k); if (p) router.push(p.href); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen, goSection]);
+  }, [open, setOpen, router]);
 
   useEffect(() => {
     if (open) { opener.current = document.activeElement as HTMLElement; setTimeout(() => input.current?.focus(), 30); }

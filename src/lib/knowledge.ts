@@ -6,25 +6,25 @@ import { domains, techs } from "@/data/skills";
 export interface Chunk { id: string; title: string; text: string; href?: string }
 
 export const chunks: Chunk[] = [
-  { id: "about", title: "About Anshita", href: "/#philosophy", text: `${profile.name} is an ${profile.role}. ${profile.about} Based in ${profile.location}.` },
-  { id: "contact", title: "Contact", href: "/#contact", text: `Email: ${profile.email}. Phone: ${profile.phone}. GitHub: ${profile.links.github}. LinkedIn: ${profile.links.linkedin}. Resume: /resume.` },
+  { id: "about", title: "About Anshita", href: "/about", text: `${profile.name} is an ${profile.role}. ${profile.about} Based in ${profile.location}.` },
+  { id: "contact", title: "Contact", href: "/contact", text: `Email: ${profile.email}. Phone: ${profile.phone}. GitHub: ${profile.links.github}. LinkedIn: ${profile.links.linkedin}. Resume: /resume.` },
   ...experience.map((job) => ({
-    id: `exp-${job.id}`, title: `${job.role}, ${job.org}`, href: "/#experience",
+    id: `exp-${job.id}`, title: `${job.role}, ${job.org}`, href: "/experience",
     text: `${job.role} at ${job.org}${job.period ? ` (${job.period})` : ""}. ` + job.points.map((p) => `${p.title}${p.stack ? ` [${p.stack}]` : ""}: ${p.text}`).join(" "),
   })),
-  { id: "training", title: "Internships & training", href: "/#experience", text: training.map((t) => `${t.name} (${t.org}${t.duration ? `, ${t.duration}` : ""})`).join("; ") + "." },
-  { id: "education", title: "Education", href: "/#credentials", text: education.map((e) => `${e.name}, ${e.org}, ${e.period}${e.note ? `, ${e.note}` : ""}`).join("; ") + "." },
-  { id: "certs", title: "Certifications", href: "/#credentials", text: `Certifications: ${certifications.join(", ")}.` },
-  { id: "wins", title: "Achievements", href: "/#credentials", text: achievements.map((a) => `${a.place} place: ${a.text}`).join("; ") + "." },
+  { id: "training", title: "Internships & training", href: "/experience", text: training.map((t) => `${t.name} (${t.org}${t.duration ? `, ${t.duration}` : ""})`).join("; ") + "." },
+  { id: "education", title: "Education", href: "/about", text: education.map((e) => `${e.name}, ${e.org}, ${e.period}${e.note ? `, ${e.note}` : ""}`).join("; ") + "." },
+  { id: "certs", title: "Certifications", href: "/about", text: `Certifications: ${certifications.join(", ")}.` },
+  { id: "wins", title: "Achievements", href: "/about", text: achievements.map((a) => `${a.place} place: ${a.text}`).join("; ") + "." },
   ...projects.map((p) => ({
     id: `proj-${p.id}`, title: p.name, href: `/projects/${p.id}`,
     text: `Project "${p.name}" (${p.kind === "work" ? "professional work" : p.kind === "ml" ? "AI/ML project" : "web project"}; stack: ${p.stack.join(", ")}). ${p.oneLiner} ${p.story?.map((s) => `${s.heading}: ${s.body}`).join(" ") ?? ""}`,
   })),
   ...domains.map((d) => ({
-    id: `skills-${d.id}`, title: `Skills: ${d.label}`, href: "/#universe",
+    id: `skills-${d.id}`, title: `Skills: ${d.label}`, href: "/skills",
     text: `${d.label}: ` + techs.filter((t) => t.domain === d.id).map((t) => `${t.name} (${t.usage})`).join("; "),
   })),
-  { id: "availability", title: "Availability", href: "/#contact", text: profile.availability.open ? `${profile.availability.label}. Reach out by email.` : "Not currently advertising availability." },
+  { id: "availability", title: "Availability", href: "/contact", text: profile.availability.open ? `${profile.availability.label}. Reach out by email.` : "Not currently advertising availability." },
 ];
 
 const stop = new Set("anshita bharwal built build made work worked used use using a an the of in on at to for and or is are was were be been by with about what whats which who how does do did has have had can could her his their she he they it this that from as any me tell show".split(" "));

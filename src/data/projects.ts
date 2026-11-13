@@ -13,6 +13,8 @@ export interface Project {
   repo?: string;
   /** Route of an interactive demo for this project. */
   demo?: string;
+  /** Short left-to-right data/system flow shown as a diagram on the case-study page. Keep it to what the write-up states. */
+  flow?: string[];
   /** Case-study write-up. Only blocks listed here render, so add more as you write them. */
   story?: StoryBlock[];
   /** Screenshots live in /public/projects/<id>/ — add { src, alt } and they appear on the case-study page. */
@@ -35,6 +37,7 @@ export const projects: Project[] = [
     id: "crop", name: "Crop & Fertilizer Recommendation System", kind: "ml", stack: ["Python", "ML"], featured: true,
     oneLiner: "Major project: a real-life model that recommends suitable crops and fertilizers.",
     repo: "Crop_Detection_Fertilizer_Recommendation_System-s", demo: "/lab",
+    flow: ["Dataset", "ML model", "Crop & fertilizer recommendation"],
     story: [
       { heading: "Goal", body: "Build a real-life model that recommends suitable crops and fertilizers." },
       { heading: "Approach", body: "A Python machine learning project, developed as the major project of the B.Tech programme." },
@@ -44,6 +47,7 @@ export const projects: Project[] = [
   {
     id: "support", name: "Customer Support Agent Dashboard", kind: "work", stack: ["Next.js", "React", "TypeScript"], featured: true,
     oneLiner: "Live-chat agent workspace with a Customer Context Panel and real-time ticket data through shared hooks.",
+    flow: ["Next.js UI", "Shared hooks", "Real-time ticket data"],
     story: [
       { heading: "What I built", body: "Built and maintained the live-chat agent workspace used for customer support." },
       { heading: "Customer Context Panel", body: "Integrated a Customer Context Panel with Lucide icons so agents see customer details alongside the conversation." },
@@ -53,6 +57,7 @@ export const projects: Project[] = [
   {
     id: "workflow", name: "Workflow Builder", kind: "work", stack: ["React", "@xyflow/react", "Tailwind CSS", "Docker"], featured: true,
     oneLiner: "Theme-aware light and dark styling via CSS variables; strict-typing fixes that unblocked Docker builds.",
+    flow: ["React + @xyflow/react UI", "CSS-variable theme", "Docker build"],
     story: [
       { heading: "Problem", body: "The interface had a hardcoded dark theme, and strict-typing TypeScript errors were breaking Docker builds." },
       { heading: "Approach", body: "Replaced the hardcoded theme with CSS-variable, theme-aware styling, and resolved the strict-typing errors." },
@@ -62,6 +67,7 @@ export const projects: Project[] = [
   {
     id: "lms", name: "Learning Management System", kind: "work", stack: ["Django"],
     oneLiner: "Traced a production server-rendering bug to None values injected into JavaScript.",
+    flow: ["Django templates", "Server-rendered JavaScript", "Page behaviour"],
     story: [
       { heading: "Problem", body: "A production page misbehaved because of a server-rendering bug, alongside template syntax issues." },
       { heading: "Root cause", body: "Traced the bug to None values being injected into JavaScript by the server-rendered templates." },
@@ -76,11 +82,13 @@ export const projects: Project[] = [
   {
     id: "waste", name: "Waste Classification", kind: "ml", stack: ["Python", "CNN"], repo: "waste_classification_project",
     oneLiner: "Image classification model that sorts waste by category.",
+    flow: ["Waste images", "CNN", "Waste category"],
     story: [{ heading: "Approach", body: "A convolutional neural network (CNN) that classifies images of waste by category." }],
   },
   {
     id: "aqi", name: "Air Quality Index Prediction", kind: "ml", stack: ["Python", "ML"], repo: "AQI_FinalProject",
     oneLiner: "Predicts AQI from environmental data.",
+    flow: ["Environmental data", "ML model", "Predicted AQI"],
     story: [{ heading: "Goal", body: "Predict the Air Quality Index from environmental data." }],
   },
   {
@@ -91,6 +99,7 @@ export const projects: Project[] = [
   {
     id: "salary", name: "Salary Prediction for Software Developers", kind: "ml", stack: ["Python", "ML"], repo: "Software_Developer_Salary_Prediction_Project",
     oneLiner: "Regression model estimating developer salaries.",
+    flow: ["Developer data", "Regression model", "Salary estimate"],
     story: [{ heading: "Approach", body: "A regression model that estimates software developer salaries." }],
   },
   {

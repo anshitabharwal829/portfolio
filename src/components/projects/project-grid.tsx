@@ -47,7 +47,7 @@ function Grid({ repoLinks }: { repoLinks: Record<string, string> }) {
 
       {list.length ? (
         <ul className="mt-6 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => <li key={p.id}><ProjectCard p={p} repoUrl={repoLinks[p.id]} /></li>)}
+          {list.map((p) => <li key={p.id}><ProjectCard p={p} repoUrl={repoLinks[p.id]} heading="h2" /></li>)}
         </ul>
       ) : (
         <p className="mt-10 text-dim">No projects match these filters. <Link href="/projects" className="text-fg underline">Reset</Link></p>
@@ -57,5 +57,5 @@ function Grid({ repoLinks }: { repoLinks: Record<string, string> }) {
 }
 
 export function ProjectGrid({ repoLinks }: { repoLinks: Record<string, string> }) {
-  return <Suspense fallback={<p className="t-label">Loading projects…</p>}><Grid repoLinks={repoLinks} /></Suspense>;
+  return <Suspense fallback={<div className="min-h-[90rem]"><p className="t-label">Loading projects…</p></div>}><Grid repoLinks={repoLinks} /></Suspense>;
 }

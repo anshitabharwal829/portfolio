@@ -1,3 +1,4 @@
+import { FlowDiagram } from "@/components/projects/flow-diagram";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,6 +77,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           ))}
         </section>
       )}
+
+      <FlowDiagram p={p} />
 
       <section aria-label="Write-up" className="mt-20 space-y-14">
         {p.story?.map((b, n) => (

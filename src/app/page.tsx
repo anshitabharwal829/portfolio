@@ -1,21 +1,17 @@
 import { Hero } from "@/components/sections/hero";
-import { Philosophy } from "@/components/sections/philosophy";
-import { Experience } from "@/components/sections/experience";
 import { ProjectsTeaser } from "@/components/sections/projects";
-import { Universe } from "@/components/sections/universe";
-import { Credentials } from "@/components/sections/credentials";
-import { Contact } from "@/components/sections/contact";
+import { AboutTeaser, ExperienceTeaser, SkillsTeaser, ContactTeaser } from "@/components/sections/home-teasers";
 
+/** Home is a brief overview; each section links to its own page for the detail. */
 export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <Philosophy />
-      <Experience />
+      <AboutTeaser />
+      <ExperienceTeaser />
       <ProjectsTeaser />
-      <Universe />
-      <Credentials />
-      <Contact />
+      <SkillsTeaser />
+      <ContactTeaser />
     </main>
   );
 }

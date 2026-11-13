@@ -9,7 +9,7 @@ import { ProjectCard } from "@/components/projects/project-card";
 export function ProjectsTeaser() {
   const featured = projects.filter((p) => p.featured);
   return (
-    <section id="projects" aria-label="Projects" className="px-6 py-28 md:px-10 md:py-40">
+    <section id="projects" aria-label="Projects" className="px-6 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionLabel index="03">Projects</SectionLabel>
         <h2 className="t-title mt-8 max-w-[18ch]">Production work and applied AI.</h2>

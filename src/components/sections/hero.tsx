@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { useReady } from "@/components/providers/ready";
 import { SplitText } from "@/components/ui/split-text";
@@ -13,10 +14,16 @@ export function Hero() {
   // Depth parallax: visual drifts slower than text, both fade on exit.
   const visualY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const fade = useTransform(scrollYProgress, [0.3, 1], [1, 0]);
+  // Low-contrast glow that follows the pointer (off under reduced motion).
+  const reduced = useReducedMotion();
+  const mx = useMotionValue(50), my = useMotionValue(60);
+  const glow = useMotionTemplate`radial-gradient(520px circle at ${mx}% ${my}%, rgb(var(--signal-rgb) / 0.07), transparent 70%)`;
 
   return (
-    <section id="hero" ref={ref} aria-label="Introduction" className="relative flex min-h-svh items-end overflow-hidden px-6 pb-16 pt-28 md:px-10 md:pb-20">
+    <section id="hero" ref={ref} aria-label="Introduction" className="relative flex min-h-svh items-end overflow-hidden px-6 pb-28 pt-28 md:px-10 md:pb-36"
+      onPointerMove={reduced ? undefined : (e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set(((e.clientX - r.left) / r.width) * 100); my.set(((e.clientY - r.top) / r.height) * 100); }}>
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: glow }} />
       <motion.div style={{ y: visualY, opacity: fade }} className="absolute inset-0"><HeroVisual /></motion.div>
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 100%, var(--ink) 15%, transparent 70%)" }} />
 
@@ -24,10 +31,10 @@ export function Hero() {
         <p className="t-label mb-6 flex flex-wrap items-center gap-x-3 gap-y-3">
           <span className="size-1.5 rounded-full bg-signal" /> {profile.role}
           {profile.availability.open && (
-            <a href="#contact" className="ml-1 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-fg transition-colors hover:border-dim">
+            <Link href="/contact" className="ml-1 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-fg transition-colors hover:border-dim">
               <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-data opacity-75" /><span className="relative inline-flex size-1.5 rounded-full bg-data" /></span>
               {profile.availability.label}
-            </a>
+            </Link>
           )}
         </p>
         <h1 className="t-display max-w-[16ch] uppercase">

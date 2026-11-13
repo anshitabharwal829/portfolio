@@ -1,10 +1,12 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { domains, techs, type DomainId, type Tech } from "@/data/skills";
 import { projects as projectIndex } from "@/data/projects";
 import { SectionLabel } from "@/components/ui/section-label";
+import { SkillsRadar } from "@/components/sections/skills-radar";
+import { takeFocusedTech } from "@/lib/focus-tech";
 import { useMedia } from "@/lib/use-media";
 import { cn } from "@/lib/cn";
 
@@ -43,15 +45,25 @@ export function Universe() {
   const [filter, setFilter] = useState<DomainId | "all">("all");
   const desktop = useMedia("(min-width: 640px)");
   const selected = active ? byId.get(active) ?? null : null;
+  // Experience tech tags open this page with a node pre-selected.
+  useEffect(() => {
+    const id = takeFocusedTech();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of a value handed over from the previous page
+    if (id && byId.has(id)) setActive(id);
+  }, []);
+  const pickDomain = (d: DomainId | "all") => { setFilter(d); setActive(null); };
 
   return (
-    <section id="universe" aria-label="Technical universe" className="relative px-6 py-28 md:px-10">
+    <section id="universe" aria-label="Technical universe" className="relative px-6 pb-28 pt-36 md:px-10">
       <div className="mx-auto max-w-7xl">
         <SectionLabel index="04">Skills</SectionLabel>
-        <h2 className="t-title mt-8 max-w-[18ch]">A stack, mapped.</h2>
-        <p className="mt-6 max-w-xl text-dim">
-          Select any technology to see what it&apos;s for, how it connects to the rest of the stack, and where it shows up.
-        </p>
+        <h1 className="t-title mt-8 max-w-[18ch]">A stack, mapped.</h1>
+        <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl text-dim">
+            Select any technology to see what it&apos;s for, how it connects to the rest of the stack, and where it shows up.
+          </p>
+          <SkillsRadar />
+        </div>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by domain (arrow keys to move)"
           onKeyDown={(e) => {
@@ -59,12 +71,12 @@ export function Universe() {
             e.preventDefault();
             const ids: (DomainId | "all")[] = ["all", ...domains.map((d) => d.id)];
             const next = ids[(ids.indexOf(filter) + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
-            setFilter(next);
+            pickDomain(next);
             requestAnimationFrame(() => e.currentTarget.querySelector<HTMLElement>("[aria-pressed=true]")?.focus());
           }}>
-          <Chip on={filter === "all"} onClick={() => setFilter("all")}>All</Chip>
+          <Chip on={filter === "all"} onClick={() => pickDomain("all")}>All</Chip>
           {domains.map((d) => (
-            <Chip key={d.id} on={filter === d.id} color={d.color} onClick={() => setFilter(d.id)}>{d.label}</Chip>
+            <Chip key={d.id} on={filter === d.id} color={d.color} onClick={() => pickDomain(d.id)}>{d.label}</Chip>
           ))}
         </div>
 

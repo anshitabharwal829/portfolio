@@ -13,14 +13,15 @@ interface Props {
 }
 
 /**
- * Word-level masked reveal. The real text lives in aria-label so assistive
+ * Word-level masked reveal. The real text lives in an sr-only span so assistive
  * tech reads one phrase; the animated spans are aria-hidden.
  */
 export function SplitText({ text, as: Tag = "span", className, play = true, delay = 0, stagger = 0.06 }: Props) {
   const reduced = useReducedMotion();
   const words = text.split(" ");
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span className="inline-block will-change-transform"

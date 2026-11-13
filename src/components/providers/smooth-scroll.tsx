@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import Lenis from "lenis";
 import { useReducedMotion } from "framer-motion";
 
@@ -14,7 +14,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (reduced) return;
-    const l = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    const l = new Lenis({ lerp: 0.1 });
     lenis.current = l;
     let raf = 0;
     const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop); };
@@ -22,11 +22,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     return () => { cancelAnimationFrame(raf); l.destroy(); lenis.current = null; };
   }, [reduced]);
 
-  const scrollTo: ScrollTo = (target, opts) => {
+  const scrollTo: ScrollTo = useCallback((target, opts) => {
     if (lenis.current) lenis.current.scrollTo(target, { immediate: opts?.immediate, offset: 0 });
     else if (typeof target === "number") window.scrollTo({ top: target });
     else document.querySelector(target)?.scrollIntoView();
-  };
+  }, []);
 
   return <Ctx.Provider value={scrollTo}>{children}</Ctx.Provider>;
 }
