@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReady } from "@/components/providers/ready";
 import { SplitText } from "@/components/ui/split-text";

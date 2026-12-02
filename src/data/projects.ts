@@ -36,12 +36,11 @@ export const projects: Project[] = [
   {
     id: "crop", name: "Crop & Fertilizer Recommendation System", kind: "ml", stack: ["Python", "ML"], featured: true,
     oneLiner: "Major project: a real-life model that recommends suitable crops and fertilizers.",
-    repo: "Crop_Detection_Fertilizer_Recommendation_System-s", demo: "/lab",
+    repo: "Crop_Detection_Fertilizer_Recommendation_System-s",
     flow: ["Dataset", "ML model", "Crop & fertilizer recommendation"],
     story: [
       { heading: "Goal", body: "Build a real-life model that recommends suitable crops and fertilizers." },
       { heading: "Approach", body: "A Python machine learning project, developed as the major project of the B.Tech programme." },
-      { heading: "Try it", body: "The Lab has an interactive Crop Advisor that shows the idea in the browser. It is a simplified demo, not the trained model." },
     ],
   },
   {

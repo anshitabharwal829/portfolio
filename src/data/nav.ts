@@ -4,7 +4,6 @@ export const pages = [
   { href: "/experience", label: "Experience", key: "e", hint: "Roles, internships and training" },
   { href: "/projects", label: "Projects", key: "p", hint: "All projects and case studies" },
   { href: "/skills", label: "Skills", key: "s", hint: "Interactive map of the stack" },
-  { href: "/lab", label: "Lab", key: "l", hint: "Try the Crop Advisor demo" },
   { href: "/activity", label: "Activity", key: "g", hint: "Live GitHub activity" },
   { href: "/ask", label: "Ask", key: "q", hint: "Ask the portfolio assistant" },
   { href: "/contact", label: "Contact", key: "c", hint: "Get in touch" },
